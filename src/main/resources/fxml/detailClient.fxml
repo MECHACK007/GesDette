@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.entreprise.gesdette.controller.DetailClientController" styleClass="zoneDefilement">
+    <VBox spacing="18">
+        <padding><Insets top="26" right="28" bottom="60" left="28"/></padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Hyperlink text="&lt; Retour a la liste" onAction="#gererClicRetour" styleClass="lienDiscret"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Modifier" onAction="#gererClicModifier" styleClass="boutonSecondaire"/>
+            <Button fx:id="boutonAjouterOperation" text="Ajouter operation" onAction="#gererClicAjouterOperation" styleClass="boutonPrimaire"/>
+        </HBox>
+
+        <HBox styleClass="panneau" alignment="CENTER_LEFT" spacing="16">
+            <Label fx:id="libelleInitialesClient" text="--" styleClass="avatarDetail"/>
+            <VBox HBox.hgrow="ALWAYS">
+                <Label fx:id="libelleNomClient" text="-" styleClass="nomDetail"/>
+                <HBox spacing="16">
+                    <Label fx:id="libelleTelephoneClient" text="-" styleClass="metaDetail"/>
+                    <Label fx:id="libelleAdresseClient" text="-" styleClass="metaDetail"/>
+                </HBox>
+            </VBox>
+            <Label fx:id="libelleStatutClient" text="-" styleClass="badge"/>
+        </HBox>
+
+        <HBox spacing="14">
+            <VBox styleClass="carteRecapA" HBox.hgrow="ALWAYS">
+                <Label text="Montant total de la dette" styleClass="libelleRecap"/>
+                <Label fx:id="libelleMontantTotalDette" text="-" styleClass="valeurRecap"/>
+            </VBox>
+            <VBox styleClass="carteRecapB" HBox.hgrow="ALWAYS">
+                <Label text="Montant total verse" styleClass="libelleRecap"/>
+                <Label fx:id="libelleMontantTotalVerse" text="-" styleClass="valeurRecap"/>
+            </VBox>
+            <VBox styleClass="carteRecapC" HBox.hgrow="ALWAYS">
+                <Label text="Reste a payer" styleClass="libelleRecap"/>
+                <Label fx:id="libelleResteAPayer" text="-" styleClass="valeurRecapWarn"/>
+            </VBox>
+        </HBox>
+
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Paiements">
+                    <content>
+                        <VBox styleClass="panneau" spacing="8" HBox.hgrow="ALWAYS">
+                            <VBox fx:id="conteneurPaiements" spacing="0"/>
+                        </VBox>
+                    </content>
+                </Tab>
+                <Tab fx:id="ongletDetail" text="Produits">
+                    <content>
+                        <VBox styleClass="panneau" spacing="14" HBox.hgrow="ALWAYS">
+                            <Label text="Produits vendus" styleClass="titrePanneau"/>
+                            <Separator/>
+                            <VBox fx:id="conteneurProduits" spacing="14"/>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </VBox>
+</ScrollPane>

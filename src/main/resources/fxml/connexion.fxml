@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.entreprise.gesdette.controller.ConnexionController"
+           styleClass="fondEcranConnexion">
+
+    <VBox alignment="CENTER" maxWidth="360" prefWidth="360" maxHeight="-Infinity" styleClass="carteConnexion">
+        <padding><Insets top="30" right="32" bottom="30" left="32"/></padding>
+
+        <ImageView fitWidth="54" fitHeight="54" preserveRatio="true">
+            <Image url="@../images/logo.png"/>
+        </ImageView>
+        <Label text="GesDette" styleClass="titreApplication">
+            <VBox.margin><Insets top="8"/></VBox.margin>
+        </Label>
+        <Label text="Gestion des dettes clients et fournisseurs" styleClass="sousTitreApplication">
+            <VBox.margin><Insets bottom="18"/></VBox.margin>
+        </Label>
+
+        <!-- Bloc formulaire de connexion -->
+        <VBox fx:id="blocFormulaireConnexion" spacing="12">
+            <VBox spacing="4">
+                <Label text="Identifiant" styleClass="libelleChamp"/>
+                <TextField fx:id="champLogin" promptText="Votre identifiant" styleClass="champSaisie"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Mot de passe" styleClass="libelleChamp"/>
+                <StackPane alignment="CENTER_RIGHT">
+                    <PasswordField fx:id="champMotDePasse" promptText="Votre mot de passe" styleClass="champSaisie, champMotDePasseAvecBouton"/>
+                    <TextField fx:id="champMotDePasseVisible" promptText="Votre mot de passe" styleClass="champSaisie, champMotDePasseAvecBouton" visible="false" managed="false"/>
+                    <Button fx:id="boutonToggleMotDePasse" text="👁" onAction="#gererBasculerMotDePasse" styleClass="boutonToggleEye" focusTraversable="false">
+                        <StackPane.margin><Insets right="4"/></StackPane.margin>
+                    </Button>
+                </StackPane>
+            </VBox>
+
+            <Label fx:id="libelleErreurConnexion" styleClass="texteErreur" wrapText="true" visible="false" managed="false"/>
+
+            <Button text="Se connecter" onAction="#gererClicSeConnecter" styleClass="boutonPrimaire" maxWidth="Infinity">
+                <VBox.margin><Insets top="6"/></VBox.margin>
+            </Button>
+
+            <HBox alignment="CENTER">
+                <Hyperlink text="Mot de passe oublié ?" onAction="#gererClicMotDePasseOublie" styleClass="lienDiscret">
+                    <HBox.margin><Insets top="2"/></HBox.margin>
+                </Hyperlink>
+            </HBox>
+        </VBox>
+
+        <!-- Bloc "mot de passe oublié" -->
+        <VBox fx:id="blocMotDePasseOublie" spacing="16" visible="false" managed="false" alignment="CENTER">
+            <Label text="Contactez votre administrateur système pour réinitialiser votre mot de passe."
+                   wrapText="true" styleClass="texteInfo" textAlignment="CENTER"/>
+            <Button text="Retour à la connexion" onAction="#gererClicRetourConnexion" styleClass="boutonSecondaire" maxWidth="Infinity"/>
+        </VBox>
+    </VBox>
+</StackPane>

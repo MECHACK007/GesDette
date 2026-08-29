@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.entreprise.gesdette.controller.ListeFournisseursController" spacing="18">
+    <padding><Insets top="26" right="28" bottom="26" left="28"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="Fournisseurs" styleClass="titrePage"/>
+            <Label fx:id="libelleSousTitreListe" text="—" styleClass="sousTitrePage"/>
+        </VBox>
+        <TextField fx:id="champRecherche" promptText="Rechercher un fournisseur…" styleClass="champRecherche" prefWidth="220"/>
+        <Button text="Ajouter fournisseur" onAction="#gererClicAjouterFournisseur" styleClass="boutonSecondaire"/>
+        <Button text="Ajouter opération" onAction="#gererClicAjouterOperation" styleClass="boutonPrimaire"/>
+    </HBox>
+
+    <TableView fx:id="tableauFournisseurs" styleClass="tableauDonnees" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colonneNom" text="Fournisseur" prefWidth="180" minWidth="140"/>
+            <TableColumn fx:id="colonneDerniereOperation" text="Dernière opération" prefWidth="160" minWidth="150"/>
+            <TableColumn fx:id="colonneDetteTotale" text="Dette totale" prefWidth="120" minWidth="100"/>
+            <TableColumn fx:id="colonneVerse" text="Versé" prefWidth="120" minWidth="100"/>
+            <TableColumn fx:id="colonneResteAPayer" text="Reste à payer" prefWidth="130" minWidth="110"/>
+            <TableColumn fx:id="colonneStatut" text="Statut" prefWidth="100" minWidth="90"/>
+            <TableColumn fx:id="colonneActions" text="Actions" prefWidth="220" minWidth="200"/>
+        </columns>
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+    </TableView>
+
+    <HBox fx:id="barrePaginationFournisseurs" alignment="CENTER_RIGHT" spacing="12" styleClass="barrePagination" visible="false" managed="false">
+        <Button fx:id="boutonPagePrecedenteFournisseurs" text="&lt; Précédent" onAction="#gererPagePrecedente" styleClass="boutonPagination"/>
+        <Label fx:id="libellePaginationNumeroFournisseurs" text="Page 1 / 1" styleClass="libellePaginationInfo"/>
+        <Button fx:id="boutonPageSuivanteFournisseurs" text="Suivant &gt;" onAction="#gererPageSuivante" styleClass="boutonPagination"/>
+    </HBox>
+</VBox>

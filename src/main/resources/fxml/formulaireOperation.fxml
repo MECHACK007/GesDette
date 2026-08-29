@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.entreprise.gesdette.controller.FormulaireOperationController"
+      spacing="12" prefWidth="540" styleClass="carteModale">
+    <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+
+    <Label fx:id="libelleTitreFormulaire" text="Ajouter une opération client" styleClass="titreModale">
+        <VBox.margin><Insets bottom="4"/></VBox.margin>
+    </Label>
+
+    <Label fx:id="libelleTiers" text="Client concerné" styleClass="libelleChamp"/>
+    <ComboBox fx:id="listeDeroulanteTiers" promptText="Sélectionner ou rechercher un client…" maxWidth="Infinity" editable="true" styleClass="champSaisie"/>
+
+    <Label text="Type d'opération" styleClass="libelleChamp"/>
+    <HBox spacing="10">
+        <ToggleButton fx:id="boutonTypeProduit" text="Produit" selected="true" styleClass="boutonBascule"/>
+        <ToggleButton fx:id="boutonTypePaiement" text="Paiement" styleClass="boutonBascule"/>
+    </HBox>
+
+    <!-- ===== Bloc PRODUIT : panier de lignes ===== -->
+    <VBox fx:id="blocProduit" spacing="10">
+        <VBox.margin><Insets top="6"/></VBox.margin>
+
+        <GridPane hgap="8" vgap="8" fx:id="grilleLignesProduits">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="38"/>
+                <ColumnConstraints percentWidth="22"/>
+                <ColumnConstraints percentWidth="14"/>
+                <ColumnConstraints percentWidth="18"/>
+                <ColumnConstraints percentWidth="8"/>
+            </columnConstraints>
+            <Label text="Produit" styleClass="libelleColonnePanier" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label text="Prix unit." styleClass="libelleColonnePanier" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Qté" styleClass="libelleColonnePanier" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <Label text="Montant" styleClass="libelleColonnePanier" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+        </GridPane>
+
+        <Button text="+ Ajouter une ligne" onAction="#gererClicAjouterLigne" styleClass="lienDiscret"/>
+
+        <HBox alignment="CENTER_RIGHT" spacing="12" styleClass="ligneTotalPanier">
+            <Label fx:id="libelleNombreProduits" text="0 produit(s)" styleClass="libelleChamp"/>
+            <Label text="Total opération :" styleClass="libelleChamp"/>
+            <Label fx:id="libelleTotalPanier" text="0" styleClass="valeurTotalPanier"/>
+        </HBox>
+    </VBox>
+
+    <!-- ===== Bloc PAIEMENT ===== -->
+    <VBox fx:id="blocPaiement" spacing="10" visible="false" managed="false">
+        <VBox.margin><Insets top="6"/></VBox.margin>
+        <Label text="Montant versé" styleClass="libelleChamp"/>
+        <TextField fx:id="champMontantPaye" promptText="Ex. 20000" styleClass="champSaisie"/>
+
+        <Label text="Mode de paiement" styleClass="libelleChamp"/>
+        <ComboBox fx:id="listeDeroulanteModePaiement" maxWidth="Infinity" styleClass="champSaisie"/>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Reste actuel" styleClass="libelleChamp"/>
+                <Label fx:id="libelleResteActuel" text="—" styleClass="valeurRecap"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Reste après paiement" styleClass="libelleChamp"/>
+                <Label fx:id="libelleResteApresPaiement" text="—" styleClass="valeurRecapWarn"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <Label fx:id="libelleErreurFormulaire" styleClass="texteErreur" wrapText="true" visible="false" managed="false"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <VBox.margin><Insets top="10"/></VBox.margin>
+        <Button text="Annuler" onAction="#gererClicAnnuler" styleClass="boutonSecondaire"/>
+        <Button text="Enregistrer" onAction="#gererClicEnregistrer" styleClass="boutonPrimaire"/>
+    </HBox>
+</VBox>

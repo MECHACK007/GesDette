@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.entreprise.gesdette.controller.MainLayoutController"
+            styleClass="fondApplication">
+
+    <left>
+        <VBox styleClass="sidebar" prefWidth="230" spacing="8">
+            <padding><Insets top="20" right="14" bottom="20" left="14"/></padding>
+
+            <!-- Brand Logo Header -->
+            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="enteteSidebar">
+                <ImageView fitWidth="30" fitHeight="30" preserveRatio="true">
+                    <Image url="@../images/logo.png"/>
+                </ImageView>
+                <VBox spacing="0">
+                    <Label text="GesDette" styleClass="nomApplicationSidebar"/>
+                    <Label text="Gestion financière" styleClass="sousNomSidebar"/>
+                </VBox>
+            </HBox>
+
+            <!-- Navigation Items -->
+            <VBox spacing="4">
+                <VBox.margin><Insets top="16"/></VBox.margin>
+                <Label text="MENU PRINCIPAL" styleClass="libelleCategorieSidebar"/>
+                <Button fx:id="boutonNavTableauDeBord" text="Tableau de bord" onAction="#gererClicTableauDeBord" styleClass="itemNavigation" maxWidth="Infinity"/>
+                <Button fx:id="boutonNavClients" text="Clients" onAction="#gererClicClients" styleClass="itemNavigation" maxWidth="Infinity"/>
+                <Button fx:id="boutonNavFournisseurs" text="Fournisseurs" onAction="#gererClicFournisseurs" styleClass="itemNavigation" maxWidth="Infinity"/>
+                <Button fx:id="boutonNavRapports" text="Rapports" onAction="#gererClicRapports" styleClass="itemNavigation" maxWidth="Infinity"/>
+            </VBox>
+
+            <!-- System & Settings Items -->
+            <VBox spacing="4">
+                <VBox.margin><Insets top="14"/></VBox.margin>
+                <Label text="SYSTÈME" styleClass="libelleCategorieSidebar"/>
+                <Button fx:id="boutonNavParametres" text="Paramètres" onAction="#gererClicParametres" styleClass="itemNavigation" maxWidth="Infinity"/>
+                <Button fx:id="boutonNavUtilisateurs" text="Utilisateurs" onAction="#gererClicUtilisateurs" styleClass="itemNavigation" maxWidth="Infinity"/>
+                <Button fx:id="boutonNavAide" text="Aide &amp; Support" onAction="#gererClicAide" styleClass="itemNavigation" maxWidth="Infinity"/>
+            </VBox>
+
+            <Pane VBox.vgrow="ALWAYS"/>
+
+            <!-- User Profile Box -->
+            <VBox styleClass="carteUtilisateurSidebar" spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label fx:id="libelleInitialesUtilisateur" text="--" styleClass="avatarUtilisateurSidebar"/>
+                    <VBox spacing="1" HBox.hgrow="ALWAYS">
+                        <Label fx:id="libelleNomUtilisateurConnecte" text="—" styleClass="nomUtilisateurSidebar"/>
+                        <Label fx:id="libelleRoleUtilisateurConnecte" text="—" styleClass="roleUtilisateurSidebar"/>
+                    </VBox>
+                </HBox>
+                <Button text="Se déconnecter" onAction="#gererClicDeconnexion" styleClass="boutonDeconnexionSidebar" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="zoneContenuPrincipal" styleClass="zoneContenu"/>
+    </center>
+</BorderPane>

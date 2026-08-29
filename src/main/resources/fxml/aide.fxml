@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+
+<ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.entreprise.gesdette.controller.AideController" styleClass="zoneDefilement">
+    <VBox spacing="20">
+        <padding><Insets top="26" right="28" bottom="60" left="28"/></padding>
+
+        <VBox spacing="4">
+            <Label text="Aide &amp; Support" styleClass="titrePage"/>
+            <Label text="Besoin d'assistance avec GesDette ? Contactez l'équipe qui a développé l'application." styleClass="sousTitrePage"/>
+        </VBox>
+
+        <HBox spacing="18">
+            <!-- Bloc éditeur / marque -->
+            <VBox styleClass="panneau" spacing="16" alignment="CENTER" HBox.hgrow="ALWAYS" prefWidth="280">
+                <VBox alignment="CENTER" spacing="6">
+                    <VBox.margin><Insets top="10" bottom="4"/></VBox.margin>
+                    <ImageView fitWidth="150" fitHeight="150" preserveRatio="true" styleClass="logoMetTechImage">
+                        <Image url="@../images/Met_tech.jpeg"/>
+                        <clip>
+                            <Rectangle width="150" height="150" arcWidth="22" arcHeight="22"/>
+                        </clip>
+                    </ImageView>
+                </VBox>
+                <Separator/>
+                <Label text="Éditeur de l'application GesDette" styleClass="texteMuted" wrapText="true" textAlignment="CENTER"/>
+            </VBox>
+
+            <!-- Bloc coordonnées de contact -->
+            <VBox styleClass="panneau" spacing="14" HBox.hgrow="ALWAYS">
+                <Label text="Contacter le support" styleClass="titrePanneau"/>
+                <Separator/>
+
+                <GridPane hgap="12" vgap="14">
+                    <Label text="Entreprise :" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="texteMuted"/>
+                    <Label text="MET-tech" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="celluleNomProduit"/>
+
+                    <Label text="Email :" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="texteMuted"/>
+                    <Label fx:id="libelleEmailSupport" text="—" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="celluleNomProduit"/>
+
+                    <Label text="Téléphone :" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="texteMuted"/>
+                    <Label fx:id="libelleTelephoneSupport" text="—" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="celluleNomProduit"/>
+
+                    <Label text="Site web :" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="texteMuted"/>
+                    <Label fx:id="libelleSiteWebSupport" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3" styleClass="celluleNomProduit"/>
+                </GridPane>
+
+                <Separator/>
+                <Label text="Pour toute question, bug ou suggestion concernant GesDette, contactez l'équipe MET-tech via l'un des moyens ci-dessus."
+                       wrapText="true" styleClass="texteIndication"/>
+            </VBox>
+        </HBox>
+
+        <VBox styleClass="panneau" spacing="8">
+            <Label text="À propos de GesDette" styleClass="titrePanneau"/>
+            <Separator/>
+            <Label text="Application de gestion des dettes clients et fournisseurs, développée par MET-tech."
+                   wrapText="true" styleClass="texteMuted"/>
+            <Label text="Version 1.0.0" styleClass="texteIndication"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

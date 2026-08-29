@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.entreprise.gesdette.controller.TableauDeBordController" styleClass="zoneDefilement">
+    <VBox spacing="20">
+        <padding><Insets top="26" right="28" bottom="60" left="28"/></padding>
+
+        <HBox alignment="CENTER_LEFT">
+            <VBox>
+                <Label text="Tableau de bord" styleClass="titrePage"/>
+                <Label fx:id="libelleDateJour" text="-" styleClass="sousTitrePage"/>
+            </VBox>
+        </HBox>
+
+        <!-- Cartes KPI -->
+        <HBox spacing="14">
+            <VBox styleClass="carteKpi" HBox.hgrow="ALWAYS">
+                <Label text="Clients debiteurs" styleClass="libelleKpi"/>
+                <Label fx:id="libelleNombreClientsDebiteurs" text="-" styleClass="valeurKpi"/>
+            </VBox>
+            <VBox styleClass="carteKpi" HBox.hgrow="ALWAYS">
+                <Label text="Fournisseurs creanciers" styleClass="libelleKpi"/>
+                <Label fx:id="libelleNombreFournisseursCreanciers" text="-" styleClass="valeurKpi"/>
+            </VBox>
+            <VBox styleClass="carteKpi" HBox.hgrow="ALWAYS">
+                <Label text="Dette totale clients (FCFA)" styleClass="libelleKpi"/>
+                <Label fx:id="libelleMontantDettesClients" text="-" styleClass="valeurKpi"/>
+            </VBox>
+            <VBox styleClass="carteKpi" HBox.hgrow="ALWAYS">
+                <Label text="Dette totale fournisseurs (FCFA)" styleClass="libelleKpi"/>
+                <Label fx:id="libelleMontantDettesFournisseurs" text="-" styleClass="valeurKpi"/>
+            </VBox>
+        </HBox>
+
+        <!-- Position nette -->
+        <VBox styleClass="panneau" spacing="10">
+            <Label text="Position nette" styleClass="titrePanneau"/>
+            <HBox spacing="0" styleClass="barrePositionNette">
+                <Region fx:id="segmentCreancesClients" styleClass="segmentCreances"/>
+                <Region fx:id="segmentDettesFournisseurs" styleClass="segmentDettes"/>
+            </HBox>
+            <HBox spacing="26">
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <Region styleClass="pastilleCreances"/>
+                    <Label text="Creances clients :" styleClass="texteLegende"/>
+                    <Label fx:id="libelleLegendeCreances" text="-" styleClass="texteLegendeValeur"/>
+                </HBox>
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <Region styleClass="pastilleDettes"/>
+                    <Label text="Dettes fournisseurs :" styleClass="texteLegende"/>
+                    <Label fx:id="libelleLegendeDettes" text="-" styleClass="texteLegendeValeur"/>
+                </HBox>
+                <HBox spacing="6" alignment="CENTER_LEFT">
+                    <Label text="Solde net :" styleClass="texteLegende"/>
+                    <Label fx:id="libelleSoldeNet" text="-" styleClass="texteSoldeNet"/>
+                </HBox>
+            </HBox>
+        </VBox>
+
+        <!-- Dernières opérations -->
+        <VBox styleClass="panneau" spacing="8">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Dernieres operations" styleClass="titrePanneau"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="libelleInfoPagination" text="10 operations par page" styleClass="texteIndication"/>
+            </HBox>
+            <Separator/>
+            <VBox fx:id="conteneurActiviteRecente" spacing="0"/>
+            <Separator/>
+            <HBox alignment="CENTER_RIGHT" spacing="12" styleClass="barrePagination">
+                <Button fx:id="boutonPagePrecedente" text="&lt; Precedent" onAction="#gererPagePrecedente" styleClass="boutonPagination"/>
+                <Label fx:id="libellePaginationNumero" text="Page 1 / 1" styleClass="libellePaginationInfo"/>
+                <Button fx:id="boutonPageSuivante" text="Suivant &gt;" onAction="#gererPageSuivante" styleClass="boutonPagination"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

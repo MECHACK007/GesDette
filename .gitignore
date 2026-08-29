@@ -1,0 +1,24 @@
+# Build
+target/
+dependency-reduced-pom.xml
+
+# Installeur (artefacts générés, gros fichiers binaires)
+installer/Output/
+installer/Setup.e32
+
+# Logs et crash dumps JVM
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+Thumbs.db
+.DS_Store

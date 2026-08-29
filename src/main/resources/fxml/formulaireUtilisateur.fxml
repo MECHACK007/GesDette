@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.entreprise.gesdette.controller.FormulaireUtilisateurController"
+      spacing="12" prefWidth="420" styleClass="carteModale">
+    <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+
+    <Label text="Ajouter un utilisateur" styleClass="titreModale">
+        <VBox.margin><Insets bottom="4"/></VBox.margin>
+    </Label>
+
+    <VBox spacing="5">
+        <Label text="Nom" styleClass="libelleChamp"/>
+        <TextField fx:id="champNom" styleClass="champSaisie"/>
+    </VBox>
+
+    <VBox spacing="5">
+        <Label text="Prénom" styleClass="libelleChamp"/>
+        <TextField fx:id="champPrenom" styleClass="champSaisie"/>
+    </VBox>
+
+    <VBox spacing="5">
+        <Label text="Identifiant (login)" styleClass="libelleChamp"/>
+        <TextField fx:id="champLogin" styleClass="champSaisie"/>
+    </VBox>
+
+    <VBox spacing="5">
+        <Label text="Rôle" styleClass="libelleChamp"/>
+        <ComboBox fx:id="listeDeroulanteRole" maxWidth="Infinity" styleClass="champSaisie"/>
+    </VBox>
+
+    <Label fx:id="libelleErreurFormulaire" styleClass="texteErreur" wrapText="true" visible="false" managed="false"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <VBox.margin><Insets top="10"/></VBox.margin>
+        <Button text="Annuler" onAction="#gererClicAnnuler" styleClass="boutonSecondaire"/>
+        <Button text="Créer le compte" onAction="#gererClicCreer" styleClass="boutonPrimaire"/>
+    </HBox>
+</VBox>

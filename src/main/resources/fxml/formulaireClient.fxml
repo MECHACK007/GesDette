@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.entreprise.gesdette.controller.FormulaireClientController"
+      spacing="12" prefWidth="540" styleClass="carteModale">
+    <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+
+    <Label fx:id="libelleTitreFormulaire" text="Ajouter un client" styleClass="titreModale">
+        <VBox.margin><Insets bottom="4"/></VBox.margin>
+    </Label>
+
+    <VBox spacing="5">
+        <Label text="Nom complet" styleClass="libelleChamp"/>
+        <TextField fx:id="champNomComplet" promptText="Nom et prénom ou raison sociale" styleClass="champSaisie"/>
+    </VBox>
+
+    <VBox spacing="5">
+        <Label text="Téléphone" styleClass="libelleChamp"/>
+        <TextField fx:id="champTelephone" promptText="Ex. +242 06 xxx xx xx" styleClass="champSaisie"/>
+    </VBox>
+
+    <VBox spacing="5">
+        <Label text="Adresse" styleClass="libelleChamp"/>
+        <TextField fx:id="champAdresse" promptText="Optionnel" styleClass="champSaisie"/>
+    </VBox>
+
+    <VBox spacing="5">
+        <Label text="Email" styleClass="libelleChamp"/>
+        <TextField fx:id="champEmail" promptText="Optionnel" styleClass="champSaisie"/>
+    </VBox>
+
+    <VBox spacing="8">
+        <GridPane hgap="8" vgap="8" fx:id="grilleProduits">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="38"/>
+                <ColumnConstraints percentWidth="22"/>
+                <ColumnConstraints percentWidth="14"/>
+                <ColumnConstraints percentWidth="18"/>
+                <ColumnConstraints percentWidth="8"/>
+            </columnConstraints>
+            <Label text="Produit" styleClass="libelleColonnePanier" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label text="Prix unit." styleClass="libelleColonnePanier" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Qté" styleClass="libelleColonnePanier" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <Label text="Montant" styleClass="libelleColonnePanier" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+        </GridPane>
+
+        <Button text="+ Ajouter une ligne" onAction="#gererClicAjouterLigne" styleClass="lienDiscret"/>
+
+        <HBox alignment="CENTER_RIGHT" spacing="8" styleClass="ligneTotalPanier">
+            <Label text="Total opération :" styleClass="libelleChamp"/>
+            <Label fx:id="libelleTotalPanier" text="0" styleClass="valeurTotalPanier"/>
+        </HBox>
+    </VBox>
+
+    <Label fx:id="libelleErreurFormulaire" styleClass="texteErreur" wrapText="true" visible="false" managed="false"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <VBox.margin><Insets top="10"/></VBox.margin>
+        <Button text="Annuler" onAction="#gererClicAnnuler" styleClass="boutonSecondaire"/>
+        <Button text="Enregistrer" onAction="#gererClicEnregistrer" styleClass="boutonPrimaire"/>
+    </HBox>
+</VBox>

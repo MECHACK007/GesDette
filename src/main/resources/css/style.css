@@ -1,0 +1,819 @@
+/* =========================================================
+   GesDette — Feuille de style JavaFX
+   Palette bleu/blanc définie dans la charte graphique (§6)
+   ========================================================= */
+
+.root {
+    -bleu-primaire: #1E5FBF;
+    -bleu-fonce: #0B3C8C;
+    -bleu-profond: #082A63;
+    -bleu-pale: #EAF1FB;
+    -bleu-pale-2: #F5F9FE;
+    -encre: #0F1B33;
+    -encre-douce: #5B6580;
+    -encre-faible: #939CB3;
+    -ligne: #E3E9F4;
+    -blanc: #FFFFFF;
+    -succes: #178A5E;
+    -succes-fond: #E3F6EE;
+    -attention: #B4740A;
+    -attention-fond: #FBF0DC;
+    -danger: #B23A3A;
+    -mettech-orange: #E86F4C;
+    -mettech-bleu: #2E86C1;
+
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+
+/* ===== Écran de connexion ===== */
+.fondEcranConnexion {
+    -fx-background-color: linear-gradient(to bottom right, #EBF3FC, #F4F8FD, #EAF1FB);
+}
+.carteConnexion {
+    -fx-background-color: -blanc;
+    -fx-background-radius: 18;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 18;
+    -fx-effect: dropshadow(gaussian, rgba(15,27,51,0.12), 28, 0, 0, 10);
+}
+.titreApplication {
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -bleu-primaire;
+}
+.sousTitreApplication {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -encre-douce;
+}
+.texteInfo {
+    -fx-font-size: 13px;
+    -fx-text-fill: -encre-douce;
+}
+
+.champMotDePasseAvecBouton {
+    -fx-padding: 8 36 8 12;
+}
+
+.boutonToggleEye {
+    -fx-background-color: transparent;
+    -fx-text-fill: -encre-douce;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-padding: 4 6 4 6;
+    -fx-border-color: transparent;
+}
+.boutonToggleEye:hover {
+    -fx-text-fill: -bleu-primaire;
+}
+
+/* ===== Champs et libellés ===== */
+.libelleChamp {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -encre-douce;
+}
+.champSaisie, .champRecherche, .text-field, .password-field, .combo-box {
+    -fx-background-color: -blanc;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 13px;
+}
+.champSaisie:focused, .champRecherche:focused, .text-field:focused, .password-field:focused {
+    -fx-border-color: -bleu-primaire;
+    -fx-effect: dropshadow(gaussian, rgba(30, 95, 191, 0.20), 6, 0, 0, 0);
+}
+.texteErreur {
+    -fx-text-fill: -danger;
+    -fx-font-size: 12px;
+}
+
+/* ===== Boutons ===== */
+.boutonPrimaire {
+    -fx-background-color: -bleu-primaire;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+    -fx-padding: 9 16 9 16;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(30, 95, 191, 0.20), 8, 0, 0, 2);
+}
+.boutonPrimaire:hover { -fx-background-color: -bleu-fonce; }
+
+.boutonSecondaire {
+    -fx-background-color: -blanc;
+    -fx-text-fill: #334155;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-padding: 9 16 9 16;
+    -fx-cursor: hand;
+}
+.boutonSecondaire:hover { -fx-background-color: #F8FAFC; -fx-border-color: #94A3B8; }
+
+.boutonAjoutProduit {
+    -fx-background-color: -bleu-primaire;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+    -fx-background-radius: 8;
+    -fx-padding: 6 10 6 10;
+    -fx-cursor: hand;
+}
+.boutonAjoutProduit:hover { -fx-background-color: -bleu-fonce; }
+
+.lienDiscret {
+    -fx-text-fill: -bleu-primaire;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-border-color: transparent;
+}
+
+.boutonBascule {
+    -fx-background-color: -blanc;
+    -fx-border-color: -ligne;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 8 18 8 18;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+.boutonBascule:selected {
+    -fx-background-color: -bleu-primaire;
+    -fx-text-fill: white;
+    -fx-border-color: -bleu-primaire;
+}
+
+.boutonActionTableau {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #334155;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+    -fx-padding: 4 9 4 9;
+    -fx-cursor: hand;
+}
+.boutonActionTableau:hover {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #0F172A;
+    -fx-border-color: #94A3B8;
+}
+.boutonActionDanger {
+    -fx-background-color: #FEF2F2;
+    -fx-text-fill: #DC2626;
+    -fx-border-color: #FCA5A5;
+}
+.boutonActionDanger:hover {
+    -fx-background-color: #FEE2E2;
+    -fx-text-fill: #991B1B;
+    -fx-border-color: #F87171;
+}
+
+.boutonSupprimerLigne {
+    -fx-background-color: #FEF2F2;
+    -fx-text-fill: #EF4444;
+    -fx-border-color: #FCA5A5;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-min-width: 26px;
+    -fx-min-height: 26px;
+    -fx-max-width: 26px;
+    -fx-max-height: 26px;
+    -fx-padding: 0;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER;
+}
+.boutonSupprimerLigne:hover {
+    -fx-background-color: #FEE2E2;
+    -fx-text-fill: #DC2626;
+    -fx-border-color: #F87171;
+}
+
+/* ===== Coquille principale / Sidebar ===== */
+.fondApplication {
+    -fx-background-color: -bleu-pale-2;
+}
+/* ===== Sidebar Modern Styling ===== */
+.sidebar {
+    -fx-background-color: #0A192F;
+    -fx-border-color: transparent #1E293B transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+.enteteSidebar {
+    -fx-padding: 0 0 14 4;
+    -fx-border-color: transparent transparent #1E293B transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.nomApplicationSidebar {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 16px;
+    -fx-font-weight: 800;
+}
+.sousNomSidebar {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 500;
+}
+.libelleCategorieSidebar {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 10px;
+    -fx-font-weight: 800;
+    -fx-padding: 0 0 4 8;
+}
+.itemNavigation {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 14 10 14;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+.itemNavigation:hover {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #F8FAFC;
+}
+.itemNavigationActif {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: 700;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.35), 8, 0, 0, 3);
+}
+.itemNavigationActif:hover {
+    -fx-background-color: #1D4ED8;
+}
+.carteUtilisateurSidebar {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12;
+}
+.avatarUtilisateurSidebar {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+    -fx-background-radius: 16;
+    -fx-min-width: 32; -fx-min-height: 32;
+    -fx-max-width: 32; -fx-max-height: 32;
+    -fx-alignment: CENTER;
+}
+.nomUtilisateurSidebar {
+    -fx-text-fill: #F8FAFC;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 700;
+}
+.roleUtilisateurSidebar {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 10.5px;
+}
+.boutonDeconnexionSidebar {
+    -fx-background-color: #0F172A;
+    -fx-text-fill: #EF4444;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 700;
+    -fx-padding: 7 10 7 10;
+    -fx-cursor: hand;
+}
+.boutonDeconnexionSidebar:hover {
+    -fx-background-color: #7F1D1D;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: #991B1B;
+}
+.zoneContenu {
+    -fx-background-color: -bleu-pale-2;
+}
+.zoneDefilement {
+    -fx-background-color: transparent;
+}
+.zoneDefilement > .viewport {
+    -fx-background-color: transparent;
+}
+.zoneDefilement .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 10px;
+}
+.zoneDefilement .scroll-bar:vertical .track {
+    -fx-background-color: #E2E8F0;
+    -fx-background-radius: 5px;
+}
+.zoneDefilement .scroll-bar:vertical .thumb {
+    -fx-background-color: #94A3B8;
+    -fx-background-radius: 5px;
+}
+.zoneDefilement .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #64748B;
+}
+.zoneDefilement .scroll-bar .increment-button,
+.zoneDefilement .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* ===== Titres de page ===== */
+.titrePage {
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -encre;
+}
+.sousTitrePage {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -encre-douce;
+}
+.titrePanneau {
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -encre;
+}
+
+/* ===== Panneaux et cartes ===== */
+.panneau, .carteKpi {
+    -fx-background-color: -blanc;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 18;
+}
+.carteModale {
+    -fx-background-color: -blanc;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 24 28 24 28;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.10), 24, 0, 0, 8);
+}
+.titreModale {
+    -fx-font-size: 18px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0F172A;
+}
+.conteneurIconeModale {
+    -fx-background-color: linear-gradient(to bottom, #1E5FBF, #0B3C8C);
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(30, 95, 191, 0.20), 12, 0, 0, 3);
+}
+.carteKpi { -fx-padding: 16; -fx-spacing: 8; }
+.libelleKpi { -fx-font-size: 12px; -fx-text-fill: -encre-douce; }
+.valeurKpi { -fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: -encre; }
+
+/* ===== Position nette ===== */
+.barrePositionNette {
+    -fx-min-height: 12; -fx-pref-height: 12;
+    -fx-background-radius: 6;
+}
+.segmentCreances {
+    -fx-background-color: -bleu-primaire;
+    -fx-background-radius: 6 0 0 6;
+    -fx-min-height: 12;
+}
+.segmentDettes {
+    -fx-background-color: -ligne;
+    -fx-background-radius: 0 6 6 0;
+    -fx-min-height: 12;
+}
+.pastilleCreances, .pastilleDettes {
+    -fx-min-width: 8; -fx-min-height: 8; -fx-max-width: 8; -fx-max-height: 8;
+    -fx-background-radius: 4;
+}
+.pastilleCreances { -fx-background-color: -bleu-primaire; }
+.pastilleDettes { -fx-background-color: -ligne; }
+.texteLegende { -fx-font-size: 12px; -fx-text-fill: -encre-douce; }
+.texteLegendeValeur { -fx-font-size: 12.5px; -fx-font-weight: 700; -fx-text-fill: -encre; }
+.texteSoldeNet { -fx-font-size: 13px; -fx-font-weight: 800; }
+.texteSoldePositif { -fx-text-fill: -succes; }
+.texteSoldeNegatif { -fx-text-fill: -danger; }
+
+/* ===== Activité récente ===== */
+.ligneActiviteRecente {
+    -fx-border-color: transparent transparent -ligne transparent;
+}
+.iconeActiviteProduit, .iconeActivitePaiement {
+    -fx-min-width: 26; -fx-min-height: 26; -fx-max-width: 26; -fx-max-height: 26;
+    -fx-alignment: CENTER;
+    -fx-background-radius: 8;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+}
+.iconeActiviteProduit { -fx-background-color: -bleu-pale; -fx-text-fill: -bleu-primaire; }
+.iconeActivitePaiement { -fx-background-color: -succes-fond; -fx-text-fill: -succes; }
+.nomActiviteRecente { -fx-font-size: 12.5px; -fx-font-weight: 600; -fx-text-fill: -encre; }
+.sousTexteActiviteRecente { -fx-font-size: 11px; -fx-text-fill: -encre-faible; }
+.montantActivite { -fx-font-size: 12.5px; -fx-font-weight: 700; -fx-text-fill: -encre; }
+.montantActivitePositif { -fx-font-size: 12.5px; -fx-font-weight: 700; -fx-text-fill: -succes; }
+
+/* ===== Tableaux ===== */
+.tableauDonnees {
+    -fx-background-color: -blanc;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.04), 16, 0, 0, 4);
+    -fx-padding: 0;
+    -fx-fixed-cell-size: 50px;
+}
+.tableauDonnees .column-header-background {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 12 12 0 0;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+}
+.tableauDonnees .column-header, .tableauDonnees .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.tableauDonnees .column-header .label {
+    -fx-text-fill: #475569;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+}
+.tableauDonnees .table-row-cell {
+    -fx-background-color: -blanc;
+    -fx-border-color: transparent transparent #F1F5F9 transparent;
+}
+.tableauDonnees .table-row-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.tableauDonnees .table-row-cell:empty .table-cell {
+    -fx-border-color: transparent;
+}
+.tableauDonnees .table-row-cell:hover {
+    -fx-background-color: #F8FAFC;
+}
+.tableauDonnees .table-row-cell:selected {
+    -fx-background-color: #EFF6FF;
+}
+.tableauDonnees .table-cell {
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 13px;
+    -fx-padding: 0 10 0 10;
+    -fx-border-color: transparent;
+}
+
+/* ===== Badges de statut ===== */
+.badge {
+    -fx-background-radius: 20;
+    -fx-padding: 4 12 4 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-alignment: CENTER;
+}
+.badgeSolde { -fx-background-color: #D1FAE5; -fx-text-fill: #10B981; }
+.badgeEnCours { -fx-background-color: #FEF3C7; -fx-text-fill: #F59E0B; }
+.badgeNeutre { -fx-background-color: #F1F5F9; -fx-text-fill: #64748B; }
+
+/* ===== Formulaire opération / panier ===== */
+.libelleColonnePanier {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -encre-faible;
+}
+.champSaisiePanier {
+    -fx-background-color: -bleu-pale-2;
+    -fx-border-color: -ligne;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 6 8 6 8;
+    -fx-font-size: 12.5px;
+}
+.montantLignePanier {
+    -fx-font-weight: 700;
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -encre;
+}
+.ligneTotalPanier {
+    -fx-border-color: -ligne transparent transparent transparent;
+    -fx-padding: 10 0 0 0;
+}
+.valeurTotalPanier {
+    -fx-font-size: 16px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -encre;
+}
+
+/* ===== Fiche détail (client / fournisseur) ===== */
+.avatarDetail {
+    -fx-background-color: -bleu-pale;
+    -fx-text-fill: -bleu-primaire;
+    -fx-font-size: 17px;
+    -fx-font-weight: 800;
+    -fx-min-width: 52; -fx-min-height: 52; -fx-max-width: 52; -fx-max-height: 52;
+    -fx-alignment: CENTER;
+    -fx-background-radius: 14;
+}
+.nomDetail { -fx-font-size: 17px; -fx-font-weight: 800; -fx-text-fill: -encre; }
+.metaDetail { -fx-font-size: 12px; -fx-text-fill: -encre-douce; }
+
+.carteRecapA { -fx-background-color: -bleu-pale; -fx-background-radius: 12; -fx-padding: 14 16 14 16; -fx-spacing: 6; }
+.carteRecapB { -fx-background-color: #F0F3F9; -fx-background-radius: 12; -fx-padding: 14 16 14 16; -fx-spacing: 6; }
+.carteRecapC { -fx-background-color: -attention-fond; -fx-background-radius: 12; -fx-padding: 14 16 14 16; -fx-spacing: 6; }
+.libelleRecap { -fx-font-size: 11.5px; -fx-font-weight: 600; -fx-text-fill: -encre-douce; }
+.valeurRecap { -fx-font-size: 19px; -fx-font-weight: 800; -fx-text-fill: -encre; }
+.valeurRecapWarn { -fx-font-size: 19px; -fx-font-weight: 800; -fx-text-fill: -attention; }
+.valeurRecapDanger { -fx-font-size: 15px; -fx-font-weight: 800; -fx-text-fill: -danger; }
+
+.texteIndication { -fx-font-size: 11px; -fx-text-fill: -encre-faible; }
+
+/* ===== Logo MET-tech (écran Aide & Support) ===== */
+.logoMetTechImage { -fx-effect: dropshadow(gaussian, rgba(15, 27, 51, 0.18), 10, 0, 0, 3); }
+
+/* ===== Historique dépliable ===== */
+.enTeteColonneHistorique {
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -encre-faible;
+}
+.ligneHistorique {
+    -fx-background-color: transparent;
+}
+.ligneHistoriqueCliquable {
+    -fx-cursor: hand;
+}
+.ligneHistoriqueCliquable:hover {
+    -fx-background-color: -bleu-pale-2;
+}
+.texteMuted { -fx-text-fill: -encre-faible; -fx-font-size: 12.5px; }
+.typeHistoriqueProduit { -fx-text-fill: -bleu-primaire; -fx-font-size: 11.5px; -fx-font-weight: 700; }
+.typeHistoriquePaiement { -fx-text-fill: -succes; -fx-font-size: 11.5px; -fx-font-weight: 700; }
+.chevronHistorique {
+    -fx-text-fill: -encre-faible;
+    -fx-font-weight: 800;
+}
+.texteDetailHistorique { -fx-font-size: 12.5px; -fx-text-fill: -encre; }
+.montantHistorique { -fx-font-weight: 700; -fx-font-size: 12.5px; -fx-text-fill: -encre; }
+.montantHistoriquePositif { -fx-font-weight: 700; -fx-font-size: 12.5px; -fx-text-fill: -succes; }
+
+/* ===== Styles TabPane ===== */
+.tab-pane .tab-header-area {
+    -fx-padding: 0 0 10 0;
+}
+.tab-pane .tab-header-background {
+    -fx-background-color: transparent;
+}
+.tab-pane .tab {
+    -fx-background-color: #F1F5F9;
+    -fx-background-radius: 8 8 0 0;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8 8 0 0;
+    -fx-padding: 8 20 8 20;
+    -fx-cursor: hand;
+}
+.tab-pane .tab:selected {
+    -fx-background-color: -bleu-primaire;
+    -fx-border-color: -bleu-primaire;
+}
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #475569;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+}
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+}
+
+.titreSectionSimple {
+    -fx-font-size: 14px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0F172A;
+}
+.tableauDetteHeader {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1 1 1 1;
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-radius: 10 10 0 0;
+    -fx-padding: 10 12 10 12;
+}
+.tableauDetteHeaderLabel {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #64748B;
+    -fx-alignment: CENTER_LEFT;
+}
+.ligneDette {
+    -fx-background-color: white;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 0 1 1 1;
+    -fx-padding: 12 12 12 12;
+}
+.ligneDette:hover {
+    -fx-background-color: #F8FAFC;
+}
+.ligneDetteCliquable {
+    -fx-cursor: hand;
+}
+.ligneDetteCliquable:hover {
+    -fx-background-color: #F1F5F9;
+}
+.texteIndication {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #475569;
+    -fx-alignment: CENTER_RIGHT;
+}
+.chevronDette {
+    -fx-font-size: 14px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #64748B;
+}
+.derniereLigneDette {
+    -fx-background-radius: 0 0 10 10;
+    -fx-border-radius: 0 0 10 10;
+}
+.tableauDetteCell {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #1E293B;
+    -fx-font-weight: 500;
+    -fx-alignment: CENTER_LEFT;
+}
+.tableauDetteMontant {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #0F172A;
+    -fx-font-weight: 700;
+    -fx-alignment: CENTER_LEFT;
+}
+.tableauDetteMontantWarn {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -attention;
+    -fx-font-weight: 800;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.badgeTypeDette {
+    -fx-background-color: #EFF6FF;
+    -fx-text-fill: #1E40AF;
+    -fx-border-color: #BFDBFE;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 4 12 4 12;
+    -fx-font-weight: 700;
+    -fx-font-size: 11px;
+    -fx-alignment: CENTER;
+    -fx-max-width: 110;
+}
+.badgeEnCours {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #92400E;
+    -fx-border-color: #FDE68A;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 4 12 4 12;
+    -fx-font-weight: 700;
+    -fx-font-size: 11px;
+    -fx-alignment: CENTER;
+    -fx-max-width: 100;
+}
+.badgeSolde {
+    -fx-background-color: #D1FAE5;
+    -fx-text-fill: #065F46;
+    -fx-border-color: #A7F3D0;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 4 12 4 12;
+    -fx-font-weight: 700;
+    -fx-font-size: 11px;
+    -fx-alignment: CENTER;
+    -fx-max-width: 100;
+}
+.typeDetteActif {
+    -fx-text-fill: #F59E0B;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+}
+.typeDettePaiement {
+    -fx-text-fill: #10B981;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+}
+.tableauPaiementDetail {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 0 1 1 1;
+    -fx-background-radius: 0 0 10 10;
+    -fx-padding: 12 16 12 16;
+}
+
+/* ===== Cartes d'opérations de l'onglet Produits vendus ===== */
+.carteProduitsVendus {
+    -fx-background-color: white;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.04), 12, 0, 0, 3);
+}
+.enteteCarteProduit {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+    -fx-background-radius: 12 12 0 0;
+}
+.titreCarteProduit {
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #1E293B;
+}
+.badgeArticlesProduit {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #475569;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-background-radius: 12;
+    -fx-padding: 3 10 3 10;
+}
+.enTeteColonneProduits {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #64748B;
+    -fx-alignment: CENTER_LEFT;
+}
+.enTeteColonneProduitsNum {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #64748B;
+    -fx-alignment: CENTER_RIGHT;
+}
+.celluleNomProduit {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #0F172A;
+}
+.celluleNumProduit {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #475569;
+    -fx-alignment: CENTER_RIGHT;
+}
+.celluleMontantProduit {
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #0F172A;
+    -fx-alignment: CENTER_RIGHT;
+}
+.piedCarteProduit {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0 transparent transparent transparent;
+    -fx-background-radius: 0 0 12 12;
+}
+.libelleTotalProduit {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #475569;
+}
+.valeurTotalProduit {
+    -fx-font-size: 14px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -bleu-primaire;
+}
+.panneauDetailProduits {
+    -fx-background-color: -bleu-pale-2;
+}
+.enTeteSousTableau {
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -encre-faible;
+}
+.texteSousTableau { -fx-font-size: 12px; -fx-text-fill: -encre-douce; }
+.texteSousTableauNum { -fx-font-size: 12px; -fx-text-fill: -encre-douce; -fx-alignment: CENTER_RIGHT; }
+.texteSousTableauTotal { -fx-font-size: 12px; -fx-font-weight: 700; -fx-text-fill: -encre; }
+
+/* ===== Barre de Pagination ===== */
+.barrePagination {
+    -fx-padding: 8 4 4 4;
+    -fx-alignment: CENTER_RIGHT;
+}
+.boutonPagination {
+    -fx-background-color: white;
+    -fx-text-fill: #1E293B;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+.boutonPagination:hover {
+    -fx-background-color: #F1F5F9;
+    -fx-border-color: #94A3B8;
+}
+.boutonPagination:disabled {
+    -fx-opacity: 0.4;
+    -fx-cursor: default;
+}
+.libellePaginationInfo {
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #475569;
+}

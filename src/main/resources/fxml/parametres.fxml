@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.entreprise.gesdette.controller.ParametresController" styleClass="zoneDefilement">
+    <VBox spacing="20">
+        <padding><Insets top="26" right="28" bottom="60" left="28"/></padding>
+
+        <VBox spacing="4">
+            <Label text="Paramètres de l'application" styleClass="titrePage"/>
+            <Label text="Gérez les préférences de votre compte, la sécurité et la configuration d'entreprise." styleClass="sousTitrePage"/>
+        </VBox>
+
+        <HBox spacing="18">
+            <!-- Bloc Profil & Sécurité -->
+            <VBox styleClass="panneau" spacing="16" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Profil &amp; Sécurité" styleClass="titrePanneau"/>
+                </HBox>
+                <Separator/>
+
+                <VBox spacing="8">
+                    <Label text="Informations du compte" styleClass="titreSectionSimple"/>
+                    <GridPane hgap="12" vgap="8">
+                        <Label text="Nom complet :" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="texteMuted"/>
+                        <Label fx:id="libelleNomUtilisateur" text="—" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="celluleNomProduit"/>
+
+                        <Label text="Nom d'utilisateur :" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="texteMuted"/>
+                        <Label fx:id="libelleIdentifiantUtilisateur" text="—" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="celluleNomProduit"/>
+
+                        <Label text="Rôle système :" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="texteMuted"/>
+                        <Label fx:id="libelleRoleUtilisateur" text="—" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="badgeTypeDette"/>
+                    </GridPane>
+                </VBox>
+
+                <Separator/>
+
+                <VBox spacing="12">
+                    <Label text="Modifier le mot de passe" styleClass="titreSectionSimple"/>
+                    
+                    <VBox spacing="4">
+                        <Label text="Nouveau mot de passe" styleClass="libelleChamp"/>
+                        <PasswordField fx:id="champNouveauMotDePasse" promptText="Nouveau mot de passe" styleClass="champSaisie"/>
+                        <Label text="Au moins 8 caractères, avec majuscule, minuscule, chiffre et caractère spécial." wrapText="true" styleClass="texteIndication"/>
+                    </VBox>
+
+                    <VBox spacing="4">
+                        <Label text="Confirmer le nouveau mot de passe" styleClass="libelleChamp"/>
+                        <PasswordField fx:id="champConfirmationMotDePasse" promptText="Répéter le nouveau mot de passe" styleClass="champSaisie"/>
+                    </VBox>
+
+                    <Label fx:id="libelleMessageMotDePasse" visible="false" managed="false" styleClass="libelleErreurFormulaire"/>
+
+                    <Button text="Mettre à jour le mot de passe" onAction="#gererChangerMotDePasse" styleClass="boutonPrimaire" maxWidth="Infinity"/>
+                </VBox>
+            </VBox>
+
+            <!-- Bloc Entreprise & Système -->
+            <VBox styleClass="panneau" spacing="16" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Entreprise &amp; Préférences" styleClass="titrePanneau"/>
+                </HBox>
+                <Separator/>
+
+                <VBox spacing="12">
+                    <VBox spacing="4">
+                        <Label text="Nom de l'entreprise / Boutique" styleClass="libelleChamp"/>
+                        <TextField fx:id="champNomEntreprise" promptText="Ex: Boutique GesDette" styleClass="champSaisie"/>
+                    </VBox>
+
+                    <VBox spacing="4">
+                        <Label text="Devise d'affichage" styleClass="libelleChamp"/>
+                        <TextField fx:id="champDevise" promptText="Ex: FCFA" styleClass="champSaisie"/>
+                    </VBox>
+
+                    <Label fx:id="libelleMessageEntreprise" visible="false" managed="false" styleClass="libelleErreurFormulaire"/>
+
+                    <Button text="Enregistrer les modifications" onAction="#gererEnregistrerEntreprise" styleClass="boutonSecondaire" maxWidth="Infinity"/>
+                </VBox>
+
+                <Separator/>
+
+                <VBox spacing="10">
+                    <Label text="Information Système" styleClass="titreSectionSimple"/>
+                    <GridPane hgap="12" vgap="8">
+                        <Label text="Version GesDette :" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="texteMuted"/>
+                        <Label text="v1.0.0" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="celluleNomProduit"/>
+
+                        <Label text="Base de données :" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="texteMuted"/>
+                        <Label text="MySQL (Connectée)" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="badgeSolde"/>
+
+                        <Label text="Statut de licence :" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="texteMuted"/>
+                        <Label text="Actif (Illimité)" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="celluleNomProduit"/>
+                    </GridPane>
+                </VBox>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>
